@@ -3,119 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P4WNHUB</title>
-<meta name="description" content="P4WNHUB is an independent capture-the-flag team. Competition writeups and results.">
+<title>P4WNHUB — Capture the Flag Team</title>
+<meta name="description" content="P4WNHUB is an independent capture-the-flag team from Chennai. 25+ CTFs entered, four podium finishes, three events organised.">
+<meta property="og:title" content="P4WNHUB — Capture the Flag Team">
+<meta property="og:description" content="Independent CTF team from Chennai. 25+ competitions, four podiums, three events organised.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://p4wnhub.github.io/">
 <link rel="icon" href="https://avatars.githubusercontent.com/P4WNHUB?size=200">
 <style>
   :root{
-    --bg:#0a0a0c;
-    --panel:#121216;
+    --bg:#08080a;
+    --panel:#101014;
+    --panel2:#141419;
     --line:#232329;
-    --text:#f2f2f4;
-    --muted:#9a9aa4;
+    --text:#f4f4f6;
+    --muted:#9b9ba6;
+    --dim:#6e6e7a;
     --orange:#ff8a1f;
+    --gold:#ff8a1f;
+    --silver:#c9ccd4;
+    --bronze:#c98a5a;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    background:var(--bg);
-    color:var(--text);
+    margin:0;background:var(--bg);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
   }
-  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 24px}
-  header{padding:72px 0 0}
-  .logo{
-    width:132px;height:132px;display:block;border-radius:20px;
-    border:1px solid var(--line);
+  a{color:inherit}
+  .wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:720px}
+  header.hero{padding:96px 0 0;position:relative;overflow:hidden}
+  .hero:before{
+    content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);
+    width:760px;height:520px;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(255,138,31,.13),transparent 62%);
   }
-  h1{
-    font-size:clamp(2.1rem,7vw,3rem);
-    letter-spacing:-0.02em;
-    margin:28px 0 6px;
-    font-weight:700;
-  }
+  .logo{width:120px;height:120px;display:block;border-radius:22px;border:1px solid var(--line);position:relative}
+  h1{font-size:clamp(2.6rem,9vw,4.4rem);letter-spacing:-.035em;margin:32px 0 10px;font-weight:800;line-height:1.02}
   h1 .hub{color:var(--orange)}
-  .tagline{
-    color:var(--muted);
-    font-size:1.05rem;
-    margin:0 0 32px;
-  }
-  p.lede{
-    font-size:1.12rem;
-    color:#d8d8de;
-    margin:0 0 36px;
-    max-width:56ch;
-  }
-  .links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:64px}
+  .tagline{color:var(--muted);font-size:clamp(1rem,2.4vw,1.2rem);margin:0 0 26px;letter-spacing:.01em}
+  .lede{font-size:1.08rem;color:#d3d3da;max-width:60ch;margin:0 0 36px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:84px}
   a.btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:11px 20px;border-radius:999px;
-    font-size:.95rem;font-weight:600;text-decoration:none;
-    border:1px solid var(--line);
-    color:var(--text);
-    transition:border-color .15s ease,background .15s ease;
+    display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;
+    font-size:.94rem;font-weight:600;text-decoration:none;border:1px solid var(--line);
+    transition:border-color .16s ease,background .16s ease,transform .16s ease;
   }
-  a.btn:hover{border-color:var(--orange);background:#16130f}
-  a.btn.primary{
-    background:var(--orange);
-    color:#0a0a0c;
-    border-color:var(--orange);
-  }
+  a.btn:hover{border-color:var(--orange);background:#16130f;transform:translateY(-1px)}
+  a.btn.primary{background:var(--orange);color:#08080a;border-color:var(--orange)}
   a.btn.primary:hover{background:#ff9d3d;border-color:#ff9d3d}
-  main{flex:1}
+  section{padding:8px 0 72px}
+  .eyebrow{
+    font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);
+    font-weight:700;margin:0 0 14px;
+  }
+  h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.02em;margin:0 0 10px;font-weight:750}
+  .sub{color:var(--muted);margin:0 0 34px;max-width:58ch}
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  }
+  .stat{background:var(--panel);padding:26px 22px}
+  .stat .n{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--text)}
+  .stat .n span{color:var(--orange)}
+  .stat .l{font-size:.83rem;color:var(--muted);margin-top:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:24px 26px;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:24px 24px 22px;position:relative;
   }
-  .card h2{
-    font-size:.78rem;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:var(--orange);
-    margin:0 0 10px;
-    font-weight:700;
+  .card.win{border-left:3px solid var(--line)}
+  .card.win.p1{border-left-color:var(--gold)}
+  .card.win.p2{border-left-color:var(--silver)}
+  .card.win.p3{border-left-color:var(--bronze)}
+  .place{
+    display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;margin-bottom:12px;
   }
-  .card p{margin:0;color:#c9c9d1}
-  footer{
-    border-top:1px solid var(--line);
-    margin-top:72px;
-    padding:24px 0 40px;
-    color:#6d6d78;
-    font-size:.85rem;
+  .p1 .place{background:rgba(255,138,31,.14);color:var(--gold)}
+  .p2 .place{background:rgba(201,204,212,.12);color:var(--silver)}
+  .p3 .place{background:rgba(201,138,90,.14);color:var(--bronze)}
+  .card h3{margin:0 0 4px;font-size:1.16rem;letter-spacing:-.01em}
+  .card .venue{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .card .meta{font-size:.85rem;color:var(--dim);margin:0}
+  .card .meta b{color:#b9b9c4;font-weight:600;white-space:nowrap}
+  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .person{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px}
+  .person .nm{font-weight:700;font-size:1rem;margin:0 0 3px}
+  .person .rl{font-size:.82rem;color:var(--orange);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin:0}
+  .person a{display:inline-block;margin-top:12px;font-size:.82rem;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .person a:hover{color:var(--orange);border-color:var(--orange)}
+  .orglist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .orgitem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:.94rem;font-weight:600}
+  .arena{color:var(--muted);font-size:.92rem;margin-top:26px}
+  .arena b{color:#b9b9c4;font-weight:600}
+  footer{border-top:1px solid var(--line);margin-top:24px;padding:28px 0 44px;color:var(--dim);font-size:.85rem}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--orange)}
+  @media (max-width:820px){
+    .stats{grid-template-columns:1fr 1fr}
+    .grid2{grid-template-columns:1fr}
+    .people{grid-template-columns:1fr 1fr}
+    .orglist{grid-template-columns:1fr}
   }
   @media (max-width:520px){
-    header{padding-top:48px}
-    .logo{width:104px;height:104px;border-radius:16px}
+    header.hero{padding-top:56px}
+    .logo{width:96px;height:96px;border-radius:18px}
+    .people{grid-template-columns:1fr}
+    .links{margin-bottom:56px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="hero">
     <img class="logo" src="https://avatars.githubusercontent.com/P4WNHUB?size=400" alt="P4WNHUB logo">
     <h1>P4WN<span class="hub">HUB</span></h1>
-    <p class="tagline">Independent capture-the-flag team</p>
-    <p class="lede">Six of us, competing in CTFs and writing up what we break. Everything we solve gets documented here, the wins and the dead ends.</p>
+    <p class="tagline">Independent capture-the-flag team · Chennai</p>
+    <p class="lede">Six players, one board. We compete in CTFs across India, write up what we break, and build the challenges other people play.</p>
     <div class="links">
       <a class="btn primary" href="https://www.linkedin.com/company/p4wnhub/">Results on LinkedIn</a>
       <a class="btn" href="https://github.com/P4WNHUB">GitHub</a>
     </div>
   </header>
-  <main>
-    <div class="card">
-      <h2>Writeups</h2>
-      <p>Coming after our next event. Challenge notes, the path we took, and the scripts we wrote to get there.</p>
+
+  <section>
+    <div class="stats">
+      <div class="stat"><div class="n">25<span>+</span></div><div class="l">CTFs entered</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Podium finishes</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">Events organised</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">Players</div></div>
     </div>
-  </main>
+  </section>
+
+  <section>
+    <p class="eyebrow">Podiums</p>
+    <h2>Where we've placed</h2>
+    <p class="sub">Four finishes on the board, across four different competitions. The team name on the scoreboard is listed for each one.</p>
+    <div class="grid2">
+      <div class="card win p1">
+        <span class="place">1st place</span>
+        <h3>CyberVerse CTF</h3>
+        <p class="venue">Technovanza · Jerusalem College of Engineering</p>
+        <p class="meta">Competing as <b>P4WNHUB</b> · with <b>Dinesh M</b></p>
+      </div>
+      <div class="card win p2">
+        <span class="place">2nd place</span>
+        <h3>Null Core 2.0</h3>
+        <p class="venue">Noctivus'26 · Velammal Engineering College</p>
+        <p class="meta">Competing as <b>n0M0n3Y_33c</b> · with <b>Ashik K</b> and <b>Praveen H P</b></p>
+      </div>
+      <div class="card win p2">
+        <span class="place">2nd place</span>
+        <h3>XPLOITX 2.0 Beta</h3>
+        <p class="venue">Prathyusha Engineering College</p>
+        <p class="meta">Competing as <b>P4WNHUB</b> · with <b>Kisshore Kumaar Venkatesh</b> and <b>Kiran D</b></p>
+      </div>
+      <div class="card win p3">
+        <span class="place">3rd place</span>
+        <h3>No AI CTF</h3>
+        <p class="venue">Cyber Carnival 2026 · SRM</p>
+        <p class="meta">Competing as <b>D8TED</b> · with <b>Joel Issac Stephen</b></p>
+      </div>
+    </div>
+    <p class="arena">Also in the arena: <b>Dooms CTF</b> · <b>SRM Valliammai CTF</b> · <b>Anzen</b> · <b>CrackOn</b></p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Team</p>
+    <h2>Six players, six specialisms</h2>
+    <p class="sub">Everyone covers a category, and everyone plays whatever the board throws at them.</p>
+    <div class="people">
+      <div class="person">
+        <p class="nm">Adhi Ragul R</p>
+        <p class="rl">Web</p>
+        <a href="https://www.linkedin.com/in/adhi-ragul">LinkedIn</a>
+      </div>
+      <div class="person">
+        <p class="nm">Ashik K</p>
+        <p class="rl">Reverse engineering</p>
+        <a href="https://www.linkedin.com/in/ashik2212">LinkedIn</a>
+      </div>
+      <div class="person">
+        <p class="nm">Kiran D</p>
+        <p class="rl">Steganography</p>
+        <a href="https://www.linkedin.com/in/kiran-d-aab743334">LinkedIn</a>
+      </div>
+      <div class="person">
+        <p class="nm">Kisshore Kummar</p>
+        <p class="rl">Cryptography</p>
+        <a href="https://www.linkedin.com/in/kisshore-kumaar-v">LinkedIn</a>
+      </div>
+      <div class="person">
+        <p class="nm">Joel Issac Stephen</p>
+        <p class="rl">OSINT</p>
+        <a href="https://www.linkedin.com/in/joel-issac-stephen-b52899328">LinkedIn</a>
+      </div>
+      <div class="person">
+        <p class="nm">Dinesh M</p>
+        <p class="rl">Web</p>
+        <a href="https://www.linkedin.com/in/dineshcybersecurity">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">The other side</p>
+    <h2>We build them too</h2>
+    <p class="sub">Three CTF events designed and run end to end: challenge authoring, platform, and player support on the day.</p>
+    <div class="orglist">
+      <div class="orgitem">ACS × EC-Council CTF</div>
+      <div class="orgitem">NULL EEC CTF</div>
+      <div class="orgitem">Bugathon</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Writeups</p>
+    <h2>What we break, written down</h2>
+    <p class="sub">Challenge notes, the path we took, and the scripts we wrote to get there. First ones go up after the next event.</p>
+  </section>
+
   <footer>
-    P4WNHUB
+    <div class="wrap" style="padding:0">
+      P4WNHUB · <a href="https://www.linkedin.com/company/p4wnhub/">LinkedIn</a> · <a href="https://github.com/P4WNHUB">GitHub</a>
+    </div>
   </footer>
 </div>
 </body>
